@@ -1,182 +1,263 @@
 *{
     box-sizing:border-box;
 }
+
 body{
-    margin:50px;
-}
-.dumbbell-img{
-    width:50px;
-    height:50px;
-    margin-bottom:none;
+    margin:20px;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f8f9fb;
 }
 
-.workout-box{
-    border:1px solid #ae00ff;
-    border-radius:20px;
-    background-color:#f8effa;
-    padding:20px;
+/* Header */
+
+.dumbbell-img{
+    width:60px;
+    height:60px;
+    margin-bottom:10px;
 }
+
 .workout-card{
     display:flex;
     flex-direction:column;
-    justify-content:center;
     align-items:center;
 }
 
+.workout-card h1{
+    text-align:center;
+}
+
+/* Workout List */
+
 .workout-list{
+    width:100%;
+    max-width:600px;
+
     display:flex;
     flex-direction:column;
-    justify-content:center;
-    align-items:center;
     gap:20px;
 }
 
-.workout-item{
-    border:1px solid rgb(230, 221, 221);
-    border-radius: 10px;
-    background-color:white;
-    width:500px;
-    padding-left:20px;
-    padding-right:20px;
-    padding-bottom:20px;
+/* Input Section */
+
+.input{
     display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:start;
     gap:10px;
-    margin-top:20px;
+    width:100%;
 }
 
 .input input{
-    padding:10px;
-    width:200px;
-    border:1px solid #ccc;
-    border-radius:5px;
+    flex:1;
+    padding:12px;
+
+    border:1px solid #ddd;
+    border-radius:10px;
+
+    font-size:1rem;
 }
 
 .input button{
-    margin-left:10px;
-    padding:10px 20px;
-    background-color:#ae00ff;
+    padding:12px 18px;
+
+    background:#ae00ff;
     color:white;
+
     border:none;
-    border-radius:5px;
-    cursor:pointer;
-}
-
-.weight-box,.reps-box{
-    border:1px solid #ae00ff;
     border-radius:10px;
-    background-color:#f8effa;
-    padding-inline:20px;
-    padding-block:10px;
+
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* Workout Container */
+
+.workout-box{
     width:100%;
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
 }
 
-.weight-component{
-    display:flex;
-    justify-content:center;
-    align-items:start;
-    gap:10px;
-}
+/* Workout Card */
 
-.weight-item,.reps-item{
-    display:flex;
+.workout-item{
     width:100%;
-    justify-content:start;
-    align-items:space-between;
-    gap:10px;
+
+    background:white;
+
+    border-radius:16px;
+    padding:20px;
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
 }
 
-.weight-item input, .reps-item input{
+.workout-name{
+    margin:0;
+    color:#333;
+}
+
+/* Weight & Reps Sections */
+
+.weight-box,
+.reps-box{
+    width:100%;
+
+    background:#faf5ff;
+
+    border-radius:12px;
+    padding:15px;
+}
+
+/* Header Row */
+
+.weight-header,
+.reps-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.weight-header h2,
+.reps-header h2{
+    margin:0;
+    min-width:80px;
+    font-size:1rem;
+    color:#333;
+}
+
+.weight-header input,
+.reps-header input{
+    flex:1;
+
     padding:10px;
-    height:30px;
-    width:200px;
-    border:1px solid #ccc;
-    border-radius:5px;
+
+    border:1px solid #ddd;
+    border-radius:8px;
+
+    font-size:1rem;
 }
 
-.weight-item button, .reps-item button{
-    height:30px;
-    margin-left:10px;
-    padding:10px 20px;
-    border: 2px solid #ae00ff;
-    color:#ae00ff;
-    border-radius:5px;
-    cursor:pointer;
-    font-weight:bold;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
+/* Controls Row */
 
-.weight{
-    height:35px;
-    margin-top:10px;
-    padding-left:10px;
-    padding-right:10px;
-    background-color:#f4e1f8;
-    border-radius:5px;
-    display:flex;
-    justify-content:start;
-    align-items:center;
-    gap:150px;
-}
-
-.weight p, .reps p{
-    font-weight:bold;
-    font-family:Arial, sans-serif;
-}
-
-.weight-controls{
-    display:flex;
-    justify-content:end;
-    align-items:center;
-    gap:10px;
-}
-
-.weight-controls button, .reps-controls button{
-    padding:3px 8px;
-    border: 1px solid #ae00ff;
-    color:#ae00ff;
-    border-radius:5px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-.reps{
-    height:35px;
-    margin-top:10px;
-    padding-left:10px;
-    padding-right:10px;
-    background-color:#f4e1f8;
-    border-radius:5px;
-    display:flex;
-    justify-content:start;
-    align-items:center;
-    gap:165px;
-}
-
+.weight-controls,
 .reps-controls{
     display:flex;
-    justify-content:end;
+    justify-content:flex-end;
     align-items:center;
+
     gap:10px;
+
+    margin-top:12px;
 }
+
+.weight-controls p,
+.reps-controls p{
+    min-width:50px;
+    text-align:center;
+    margin:0;
+
+    font-size:1rem;
+    font-weight:bold;
+}
+
+/* +/- Buttons */
+
+.weight-controls button,
+.reps-controls button{
+    width:40px;
+    height:40px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#ae00ff;
+    color:white;
+
+    font-size:1.2rem;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.2s;
+}
+
+.weight-controls button:hover,
+.reps-controls button:hover{
+    transform:scale(1.05);
+}
+
+/* Delete Button */
 
 .delete-button{
+    align-self:flex-end;
+
     display:flex;
-    justify-content:center; 
     align-items:center;
-    height:30px;
-    background-color:#ff4d4d;
-    color:white;
+    gap:6px;
+
+    padding:10px 14px;
+
     border:none;
-    border-radius:5px;
-    padding:5px 10px;
+    border-radius:8px;
+
+    background:#ef4444;
+    color:white;
+
     cursor:pointer;
+    font-weight:bold;
 }
 
-Fi-trash2{
-    margin-right:10px;
+.delete-button:hover{
+    background:#dc2626;
+}
+
+.trash-icon{
+    margin-right:4px;
+}
+
+/* Mobile */
+
+@media (max-width:600px){
+
+    body{
+        margin:10px;
+    }
+
+    .input{
+        flex-direction:column;
+    }
+
+    .input input,
+    .input button{
+        width:100%;
+    }
+
+    .workout-item{
+        padding:16px;
+    }
+
+    .weight-header,
+    .reps-header{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .weight-header h2,
+    .reps-header h2{
+        min-width:auto;
+    }
+
+    .weight-controls,
+    .reps-controls{
+        justify-content:center;
+    }
+
+    .delete-button{
+        width:100%;
+        justify-content:center;
+    }
 }

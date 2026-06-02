@@ -48,6 +48,13 @@ export default function WorkoutCard() {
     setWorkout((prev)=>prev.map((item)=>item.id===id?{...item,reps:parseInt(item.reps)-1}:item));
   }
 
+  function updateWeight(id,value){
+    setWorkout((prev)=>prev.map((item)=>item.id===id?{...item,weight:Number(value)||0}:item));
+  }
+
+  function updateReps(id,value){
+    setWorkout((prev)=>prev.map((item)=>item.id===id?{...item,reps:Number(value)||0}:item));
+  }
   return (
     <div className="workout-card">
       <img src={dumbbell} alt="Workout" className="dumbbell-img" />
@@ -67,8 +74,8 @@ export default function WorkoutCard() {
           {workout.map((item) => (
             <div key={item.id} className="workout-item">
               <h2 className="workout-name">{item.name}</h2>
-              <Weight weight={item.weight} increment={()=>incrementWeight(item.id)} decrement={()=>decrementWeight(item.id)} />
-              <Reps reps={item.reps} increment={()=>incrementReps(item.id)} decrement={()=>decrementReps(item.id)} />
+              <Weight weight={item.weight} onChange={(value) => updateWeight(item.id, value)} increment={()=>incrementWeight(item.id)} decrement={()=>decrementWeight(item.id)} />
+              <Reps reps={item.reps} onChange={(value) => updateReps(item.id, value)} increment={()=>incrementReps(item.id)} decrement={()=>decrementReps(item.id)} />
               <button className="delete-button"onClick={() => deleteWorkout(item.id)}><FiTrash2/>Delete</button>
             </div>
           ))}
