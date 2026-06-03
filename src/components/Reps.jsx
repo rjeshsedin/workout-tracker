@@ -12,7 +12,7 @@ export default function Reps({reps,onChange,increment,decrement}){
                     </div>
                     <div className="reps-controls">
                         <button onClick={()=>decrement()}>-</button>
-                        <p>{reps}</p>
+                        <p>{reps} Reps</p>
                         <button onClick={()=>increment()}>+</button>
                     </div>
                 </div>

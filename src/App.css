@@ -68,6 +68,25 @@ body{
     font-weight:bold;
 }
 
+.workout-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.workout-header button{
+    padding:8px 14px;
+
+    background:rgb(168, 168, 168);
+    color:white;
+
+    border:none;
+    border-radius:8px;
+
+    cursor:pointer;
+    font-weight:bold;
+}
+
 /* Workout Container */
 
 .workout-box{

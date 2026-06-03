@@ -12,7 +12,7 @@ export default function Weight({weight,onChange, increment, decrement}){
                     </div>
                     <div className="weight-controls">
                         <button onClick={()=>decrement()}>-</button>
-                        <p>{weight}</p>
+                        <p>{weight} Kgs</p>
                         <button onClick={()=>increment()}>+</button>
                     </div>
                 </div>
